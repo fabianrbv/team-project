@@ -12,12 +12,12 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-[#8ECAE6] border-t border-gray-300 py-6">
+    <footer className="bg-white dark:bg-gray-800 border-t border-gray-300 dark:border-gray-600 py-6">
       <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row justify-between items-center">
           {/* Logo */}
           <div className="mb-4 sm:mb-0 text-center">
-            <a href="/" className="text-xl font-bold text-gray-800 hover:text-gray-600">
+            <a href="/" className="text-xl font-bold text-gray-800 dark:text-gray-100 hover:text-gray-600 dark:hover:text-gray-300">
               HANDCRAFTED HAVEN
             </a>
 
@@ -27,7 +27,7 @@ const Footer = () => {
                 href="https://www.facebook.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-800 hover:text-gray-600 text-sm font-medium"
+                className="text-gray-700 dark:text-gray-300 hover:text-amber-600 dark:hover:text-amber-400 text-sm font-medium"
                 aria-label="Facebook"
               >
                 <FaFacebook size={20} />
@@ -36,7 +36,7 @@ const Footer = () => {
                 href="https://www.x.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-800 hover:text-gray-600 text-sm font-medium"
+                className="text-gray-700 dark:text-gray-300 hover:text-amber-600 dark:hover:text-amber-400 text-sm font-medium"
                 aria-label="XTwitter"
               >
                 <FaXTwitter size={20} />
@@ -45,7 +45,7 @@ const Footer = () => {
                 href="https://www.instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-800 hover:text-gray-600 text-sm font-medium"
+                className="text-gray-700 dark:text-gray-300 hover:text-amber-600 dark:hover:text-amber-400 text-sm font-medium"
                 aria-label="Instagram"
               >
                 <FaInstagram size={20} />
@@ -59,7 +59,7 @@ const Footer = () => {
               <a
                 key={link.name}
                 href={link.href}
-                className="text-gray-800 hover:text-gray-600 text-sm font-medium"
+                className="text-gray-700 dark:text-gray-300 hover:text-amber-600 dark:hover:text-amber-400 text-sm font-medium"
               >
                 {link.name}
               </a>
@@ -68,7 +68,7 @@ const Footer = () => {
         </div>
 
         {/* Copyright */}
-        <div className="mt-6 text-center text-sm text-gray-800">
+        <div className="mt-6 text-center text-sm text-gray-700 dark:text-gray-300">
           &copy; {new Date().getFullYear()} Handcrafted Haven. All rights reserved.
         </div>
       </div>

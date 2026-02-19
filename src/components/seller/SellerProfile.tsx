@@ -19,11 +19,10 @@ export default function SellerProfile({
     seller.user?.lastName ?? ""
   }`.trim();
 
-  const displayName =
-    seller.businessName ??
-    fullName ||
-    seller.user?.email ||
-    "Seller";
+const displayName =
+  seller.businessName ??
+  (fullName || seller.user?.email || "Seller");
+
 
   const email = seller.user?.email ?? "";
   const profileImage =

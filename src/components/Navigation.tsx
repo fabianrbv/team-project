@@ -12,12 +12,12 @@ export default function Navigation() {
   const isDark = currentTheme === "dark";
 
   return (
-    <header className="flex items-center justify-between px-6 py-4 bg-gray-900 border-b border-gray-800">
+    <header className="flex items-center justify-between px-6 py-4 bg-white dark:bg-gray-800 border-b border-gray-300 dark:border-gray-600">
       <Link href="/" className="flex items-center gap-2">
         <div className="w-8 h-8 bg-amber-500 rounded-lg flex items-center justify-center">
           <span className="text-white font-bold text-lg">H</span>
         </div>
-        <h1 className="text-xl font-bold text-gray-100">
+        <h1 className="text-xl font-bold text-gray-800 dark:text-gray-100">
           Handcrafted Haven
         </h1>
       </Link>
@@ -25,32 +25,32 @@ export default function Navigation() {
       <nav className="flex items-center gap-6">
         <Link
           href="/browse"
-          className="text-gray-300 hover:text-amber-400 transition-colors"
+          className="text-gray-700 dark:text-gray-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
         >
           Browse
         </Link>
         <Link
           href="/seller"
-          className="text-gray-300 hover:text-amber-400 transition-colors"
+          className="text-gray-700 dark:text-gray-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
         >
           Sell
         </Link>
         <Link
           href="/returns"
-          className="text-gray-300 hover:text-amber-400 transition-colors"
+          className="text-gray-700 dark:text-gray-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
         >
           Returns
         </Link>
         <Link
           href="/about"
-          className="text-gray-300 hover:text-amber-400 transition-colors"
+          className="text-gray-700 dark:text-gray-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
         >
           About
         </Link>
 
         <Link
           href="/cart"
-          className="relative text-gray-300 hover:text-amber-400 transition-colors"
+          className="relative text-gray-700 dark:text-gray-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
         >
           <span className="sr-only">Open cart</span>
           <svg
@@ -72,14 +72,14 @@ export default function Navigation() {
         <button
           aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
           onClick={() => setTheme(isDark ? "light" : "dark")}
-          className="flex items-center justify-center w-10 h-10 rounded-md bg-gray-800 text-amber-400 hover:opacity-90 transition-colors"
+          className="flex items-center justify-center w-10 h-10 rounded-md bg-gray-200 dark:bg-gray-700 text-amber-600 dark:text-amber-400 hover:opacity-90 transition-colors"
         >
-          {isDark ? <Sun className="w-5 h-5 text-yellow-300" /> : <Moon className="w-5 h-5 text-white" />}
+          {isDark ? <Sun className="w-5 h-5 text-yellow-300" /> : <Moon className="w-5 h-5 text-gray-800" />}
         </button>
 
         <Link
           href="/login"
-          className="bg-amber-500 text-white px-4 py-2 rounded-lg hover:bg-amber-600 transition-colors"
+          className="bg-amber-600 dark:bg-amber-500 text-white px-4 py-2 rounded-lg hover:bg-amber-700 dark:hover:bg-amber-600 transition-colors"
         >
           Login
         </Link>
