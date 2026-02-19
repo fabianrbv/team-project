@@ -14,10 +14,25 @@ export default function SellerProfile({
   isOwnProfile,
 }: SellerProfileProps) {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const displayName = seller.businessName ?? `${seller.user?.firstName ?? ""} ${seller.user?.lastName ?? ""}`.trim() || seller.user?.email || "Seller";
+
+  const fullName = `${seller.user?.firstName ?? ""} ${
+    seller.user?.lastName ?? ""
+  }`.trim();
+
+  const displayName =
+    seller.businessName ??
+    fullName ||
+    seller.user?.email ||
+    "Seller";
+
   const email = seller.user?.email ?? "";
-  const profileImage = seller.profileImage ?? seller.user?.profileImage ?? null;
-  const joinDateStr = seller.createdAt ? new Date(seller.createdAt).toISOString() : new Date().toISOString();
+  const profileImage =
+    seller.profileImage ?? seller.user?.profileImage ?? null;
+
+  const joinDateStr = seller.createdAt
+    ? new Date(seller.createdAt).toISOString()
+    : new Date().toISOString();
+
   const followersCount = seller.followers ?? 0;
 
   const [editData, setEditData] = useState({
@@ -33,14 +48,13 @@ export default function SellerProfile({
   });
 
   const handleEditChange = (field: string, value: string) => {
-    setEditData(prev => ({
+    setEditData((prev) => ({
       ...prev,
-      [field]: value
+      [field]: value,
     }));
   };
 
   const handleSaveProfile = async () => {
-    // TODO: Save profile changes to database
     console.log("Saving profile:", editData);
     setIsEditModalOpen(false);
   };
@@ -66,6 +80,7 @@ export default function SellerProfile({
               </div>
             )}
           </div>
+
           {isOwnProfile && (
             <button
               onClick={() => setIsEditModalOpen(true)}
@@ -78,38 +93,59 @@ export default function SellerProfile({
 
         {/* Información del vendedor */}
         <div className="flex-1">
-          <h1 className="text-3xl font-bold text-gray-800 dark:text-white mb-2">{displayName}</h1>
+          <h1 className="text-3xl font-bold text-gray-800 dark:text-white mb-2">
+            {displayName}
+          </h1>
 
           <div className="flex flex-wrap gap-4 mb-4 text-sm text-gray-600 dark:text-gray-400">
             {seller.location && (
               <div className="flex items-center gap-2">
-                <MapPin size={18} className="text-amber-600 dark:text-amber-400" />
+                <MapPin
+                  size={18}
+                  className="text-amber-600 dark:text-amber-400"
+                />
                 <span>{seller.location}</span>
               </div>
             )}
+
             <div className="flex items-center gap-2">
-              <Mail size={18} className="text-amber-600 dark:text-amber-400" />
+              <Mail
+                size={18}
+                className="text-amber-600 dark:text-amber-400"
+              />
               <span>{email}</span>
             </div>
+
             <div className="flex items-center gap-2">
-              <Heart size={18} className="text-amber-600 dark:text-amber-400" />
-              <span>{followersCount} {followersCount === 1 ? "follower" : "followers"}</span>
+              <Heart
+                size={18}
+                className="text-amber-600 dark:text-amber-400"
+              />
+              <span>
+                {followersCount}{" "}
+                {followersCount === 1 ? "follower" : "followers"}
+              </span>
             </div>
           </div>
 
-          <p className="text-gray-700 dark:text-gray-300 mb-4 text-base leading-relaxed">{seller.bio || "This seller hasn't completed their bio yet."}</p>
+          <p className="text-gray-700 dark:text-gray-300 mb-4 text-base leading-relaxed">
+            {seller.bio ||
+              "This seller hasn't completed their bio yet."}
+          </p>
 
-          <div className="text-sm text-gray-600 dark:text-gray-400">Joined {joinMonth} {joinYear}</div>
+          <div className="text-sm text-gray-600 dark:text-gray-400">
+            Joined {joinMonth} {joinYear}
+          </div>
         </div>
 
-        {/* Estadísticas (lado derecho en desktop) */}
+        {/* Estadísticas */}
         <div className="flex justify-center gap-8 md:flex-col md:justify-start md:gap-6 md:border-l dark:md:border-gray-700 md:pl-8">
           <div className="text-center md:text-left">
             <div className="text-2xl font-bold text-amber-600 dark:text-amber-400">
-              {seller.followers}
+              {followersCount}
             </div>
             <div className="text-sm text-gray-600 dark:text-gray-400">
-              {seller.followers === 1 ? "Follower" : "Followers"}
+              {followersCount === 1 ? "Follower" : "Followers"}
             </div>
           </div>
         </div>
@@ -131,7 +167,9 @@ export default function SellerProfile({
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white dark:bg-gray-800 rounded-lg max-w-2xl w-full">
             <div className="flex justify-between items-center px-6 py-4 border-b dark:border-gray-700">
-              <h2 className="text-2xl font-bold text-gray-800 dark:text-white">Edit Profile</h2>
+              <h2 className="text-2xl font-bold text-gray-800 dark:text-white">
+                Edit Profile
+              </h2>
               <button
                 onClick={() => setIsEditModalOpen(false)}
                 className="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
@@ -148,7 +186,9 @@ export default function SellerProfile({
                 <input
                   type="text"
                   value={editData.name}
-                  onChange={(e) => handleEditChange("name", e.target.value)}
+                  onChange={(e) =>
+                    handleEditChange("name", e.target.value)
+                  }
                   className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white"
                 />
               </div>
@@ -160,7 +200,9 @@ export default function SellerProfile({
                 <input
                   type="email"
                   value={editData.email}
-                  onChange={(e) => handleEditChange("email", e.target.value)}
+                  onChange={(e) =>
+                    handleEditChange("email", e.target.value)
+                  }
                   className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white"
                 />
               </div>
@@ -172,7 +214,9 @@ export default function SellerProfile({
                 <input
                   type="text"
                   value={editData.location}
-                  onChange={(e) => handleEditChange("location", e.target.value)}
+                  onChange={(e) =>
+                    handleEditChange("location", e.target.value)
+                  }
                   className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white"
                   placeholder="E.g: Portland, Oregon"
                 />
@@ -184,7 +228,9 @@ export default function SellerProfile({
                 </label>
                 <textarea
                   value={editData.bio}
-                  onChange={(e) => handleEditChange("bio", e.target.value)}
+                  onChange={(e) =>
+                    handleEditChange("bio", e.target.value)
+                  }
                   rows={4}
                   className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white"
                   placeholder="Tell us about your business and craftsmanship..."

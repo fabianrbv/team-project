@@ -16,6 +16,16 @@
   --amber-700: #d97706;
 }
 
+html {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+html.dark {
+  background-color: #1f2937;
+  color: #f3f4f6;
+}
+
 body {
   font-family:
     ui-sans-serif,
@@ -28,6 +38,13 @@ body {
     Arial,
     "Noto Sans",
     sans-serif;
+  background-color: #ffffff;
+  color: #000000;
+}
+
+html.dark body {
+  background-color: #1f2937;
+  color: #f3f4f6;
 }
 
 /* Ensure smooth scrolling */

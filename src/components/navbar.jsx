@@ -28,7 +28,7 @@ const Navbar = () => {
   ];
 
   return (
-    <header className="bg-[#8ECAE6] border-b border-gray-300">
+    <header className="bg-[#8ECAE6] dark:bg-[#1f2937] border-b border-gray-300 dark:border-gray-700">
       <a href="#main-content" className="sr-only focus:not-sr-only">
         Skip to Content
       </a>
@@ -45,7 +45,7 @@ const Navbar = () => {
 
           {/* Toggle Button for Mobile */}
           <button
-            className="sm:hidden p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-200"
+            className="sm:hidden p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-200 dark:text-gray-300 dark:hover:text-gray-400 dark:hover:bg-gray-600"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
@@ -59,7 +59,7 @@ const Navbar = () => {
               <a
                 key={link.name}
                 href={link.href}
-                className="block text-gray-800 hover:text-gray-600 px-3 py-2 rounded-md text-sm font-medium"
+                className="block text-gray-800 hover:text-gray-600 dark:text-gray-100 dark:hover:text-gray-300 px-3 py-2 rounded-md text-sm font-medium"
                 aria-label={`Navigate to ${link.name}`}
               >
                 {link.name}
@@ -71,7 +71,7 @@ const Navbar = () => {
               <a
                 key="My Profile"
                 href="/profile"
-                className="block text-gray-800 hover:text-gray-600 px-3 py-2 rounded-md text-sm font-medium"
+                className="block text-gray-800 hover:text-gray-600 dark:text-gray-100 dark:hover:text-gray-300 px-3 py-2 rounded-md text-sm font-medium"
                 aria-label='View your profile page'
               >
                 {session.user?.name.split(" ")[0]}'s Profile
@@ -98,7 +98,7 @@ const Navbar = () => {
             <button
               aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
               onClick={() => setTheme(isDark ? 'light' : 'dark')}
-              className="ml-2 flex items-center justify-center w-10 h-10 rounded-md bg-white text-gray-700 hover:bg-gray-100"
+              className="ml-2 flex items-center justify-center w-10 h-10 rounded-md bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600"
             >
               {isDark ? <Sun className="w-5 h-5 text-yellow-400" /> : <Moon className="w-5 h-5" />}
             </button>
@@ -114,7 +114,7 @@ const Navbar = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search products or artisans..."
-                className="w-full px-4 py-2 border rounded-l-lg text-sm"
+                className="w-full px-4 py-2 border rounded-l-lg text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 border-gray-300 dark:border-gray-600"
               />
               <button
                 type="submit"
